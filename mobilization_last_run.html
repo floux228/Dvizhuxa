@@ -11,6 +11,12 @@
 #score{font-size:22px}#sub{font-size:11px;color:#b8c2bd;margin-top:4px}
 #warning{position:fixed;top:18%;left:50%;transform:translateX(-50%);color:#ffd27a;font-weight:900;letter-spacing:.22em;font-size:clamp(12px,2.4vw,20px);opacity:0;text-shadow:0 2px 12px #000;pointer-events:none}
 #overlay{position:fixed;inset:0;background:linear-gradient(180deg,#0b1112c9,#0b1112e8);display:flex;align-items:center;justify-content:center;padding:22px}
+#overlay.caught{background:radial-gradient(ellipse at center,#4a1715f2 0%,#160d0df7 58%,#070909 100%);animation:alarmflash .8s ease-in-out 2}
+#overlay.caught .card{max-width:none;width:100%;background:transparent;border:0;box-shadow:none;padding:18px}
+#overlay.caught .tag{color:#f0b45c;font-size:clamp(12px,2.4vw,18px)}
+#overlay.caught h1{font-size:clamp(42px,11vw,108px);line-height:1.04;color:#f0d7c4;letter-spacing:.045em;text-shadow:0 0 28px #e33b2c88,0 5px 18px #000;margin:24px 0}
+#overlay.caught p{font-size:clamp(14px,2.2vw,19px)}
+@keyframes alarmflash{0%,100%{filter:brightness(1)}50%{filter:brightness(1.55)}}
 .card{max-width:560px;width:100%;text-align:center;background:#182124eF;border:1px solid #aeb9ad35;border-radius:20px;padding:28px;box-shadow:0 25px 90px #0009}
 h1{font-size:clamp(27px,6vw,48px);letter-spacing:.06em;margin:0 0 8px} .tag{color:#d5a85c;letter-spacing:.2em;font-size:11px;font-weight:bold}
 p{color:#c4ceca;line-height:1.55}.btn{pointer-events:auto;border:0;border-radius:10px;padding:14px 25px;background:#c08c45;color:#111;font-weight:900;letter-spacing:.1em;font-size:14px}
@@ -70,8 +76,8 @@ function scenery(z){let side=Math.random()<.5?-1:1, x=side*(6+Math.random()*4);l
  scene.add(g);deco.push(g);
 }
 function reset(){objects.forEach(o=>scene.remove(o));deco.forEach(o=>scene.remove(o));objects=[];deco=[];lane=0;jumpV=0;jumping=false;sliding=false;distance=0;supplies=0;speed=19;spawnTimer=.5;alarmTimer=0;player.position.set(0,0,3);player.scale.y=1;over=false}
-function start(){reset();running=true;overlay.style.display='none';last=performance.now();requestAnimationFrame(loop)}
-function end(){running=false;over=true;overlay.style.display='flex';overlay.querySelector('.tag').textContent='ЗАБЕГ ЗАВЕРШЁН';overlay.querySelector('h1').innerHTML='МАРШРУТ<br>ПРЕРВАН';overlay.querySelector('p').textContent=`Ты преодолел ${Math.floor(distance)} метров и собрал припасов: ${supplies}. Попробуй улучшить результат.`;overlay.querySelector('.small').textContent='Нажми кнопку, чтобы попробовать снова.';document.querySelector('#start').textContent='ЕЩЁ ОДИН ЗАБЕГ'}
+function start(){reset();overlay.classList.remove('caught');running=true;overlay.style.display='none';last=performance.now();requestAnimationFrame(loop)}
+function end(){running=false;over=true;overlay.classList.add('caught');overlay.style.display='flex';overlay.querySelector('.tag').textContent='ЗАДЕРЖАНО';overlay.querySelector('h1').textContent='МОБИЛИЗОВАН';overlay.querySelector('p').textContent=`Маршрут завершён. Пройдено: ${Math.floor(distance)} м · Припасов: ${supplies}.`;overlay.querySelector('.small').textContent='Нажми кнопку, чтобы начать новый забег.';document.querySelector('#start').textContent='ПОПРОБОВАТЬ СНОВА'}
 function act(a){if(!running)return;if(a==='left')lane=Math.max(-1,lane-1);if(a==='right')lane=Math.min(1,lane+1);if(a==='jump'&&!jumping&&!sliding){jumping=true;jumpV=8.5}if(a==='slide'&&!jumping){sliding=true;slideT=.65}}
 document.addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key))act('left');if(['ArrowRight','d','D'].includes(e.key))act('right');if(['ArrowUp',' ','w','W'].includes(e.key))act('jump');if(['ArrowDown','s','S'].includes(e.key))act('slide')});
 document.querySelectorAll('.ctrl').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();act(b.dataset.act)})});
