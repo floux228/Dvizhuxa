@@ -1,15 +1,11 @@
-MOBILIZATION: LAST RUN — Prototype 0.2
+MOBILIZATION: LAST RUN — version 0.2
 
-Как запустить:
-1. Распакуйте ZIP в любую папку.
-2. Откройте mobilization_last_run.html в Chrome или другом современном браузере.
-3. Для загрузки 3D-библиотеки и отображения игры требуется интернет.
+This package contains a browser game.
 
-Управление:
-- A / D или стрелки влево / вправо — смена полосы.
-- Пробел / стрелка вверх — прыжок.
-- S / стрелка вниз — пригнуться.
-- На телефоне доступны экранные кнопки и свайпы.
+For GitHub Pages:
+1. Extract this ZIP archive.
+2. Upload index.html and README.txt into the root of your GitHub repository.
+3. In repository Settings -> Pages, choose Deploy from a branch.
+4. Select the main branch and /(root), then Save.
 
-Новое в версии 0.2:
-При столкновении появляется полноэкранная заставка «МОБИЛИЗОВАН».
+The game uses Three.js from a CDN, so an internet connection is required.
